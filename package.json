@@ -1,0 +1,21 @@
+{
+  "name": "weather-baf-cli",
+  "version": "1.0.0",
+  "description": "CLI for getting weather",
+  "keywords": [
+    "cli",
+    "weather"
+  ],
+  "license": "ISC",
+  "author": "Aleksandr Breus",
+  "type": "commonjs",
+  "main": "index.js",
+  "bin": "./index.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+  "repository": {
+    "type": "git",
+    "url": "//"
+  }
+}
