@@ -25,9 +25,14 @@ const isExist = async (path) => {
 
 export const getKeyValue = async (key) => {
     if (await isExist(filePath)) {
-        const file = promises.readFile(filePath);
+        const file = await promises.readFile(filePath);
         const data = JSON.parse(file);
         return data[key];
     }
     return undefined;
+};
+
+export const APP_DICTIONARY = {
+    TOKEN: 'token',
+    CITY: 'city'
 };
