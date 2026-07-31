@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 import { getArgs } from "./helpers/args.js";
-import { printHelp, printError, printSucces } from "./services/log.service.js";
-import { saveKeyValue } from "./services/storage.service.js";
+import { printHelp, printError, printSucces, printWeather } from "./services/log.service.js";
+import { saveKeyValue, getKeyValue, APP_DICTIONARY } from "./services/storage.service.js";
 import { getWeather } from "./services/api.service.js";
 
 const saveToken = async (token) => {
@@ -17,10 +17,24 @@ const saveToken = async (token) => {
     }
 };
 
+const saveCity = async (cityName) => {
+    if (!cityName.length) {
+        printError("Не передан город.");
+        return;
+    }
+    try {
+        await saveKeyValue("city", cityName);
+        printSucces("Город сохранен!");
+    } catch (error) {
+        printError(error.message);
+    }
+};
+
 const getForecast = async () => {
     try {
-        const weather = await getWeather("volgograd");
-        console.log(weather);
+        const cityName = await getKeyValue(APP_DICTIONARY.CITY);
+        const weather = await getWeather(cityName);
+        printWeather(weather);
     } catch (error) {
         if (error?.response?.status === 404) {
             printError("Не верно указан город");
@@ -36,14 +50,16 @@ const initCLI = () => {
     const args = getArgs(process.argv);
     if (args.h) {
         printHelp();
+        return;
     }
     if (args.s) {
-        // save city
+        saveCity(args.s);
+        return;
     }
     if (args.t) {
         saveToken(args.t);
+        return;
     }
-    // print weather
     getForecast();
 };
 
